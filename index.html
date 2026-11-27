@@ -16,6 +16,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
 <script src="js/idioma.js" defer></script>
 <script src="js/tema.js" defer></script>
 <script src="js/menu.js" defer></script>
@@ -176,5 +177,19 @@ document.documentElement.setAttribute('data-theme',t)})();
     <p><span data-i18n="foot.a">Proyecto académico de la</span> <a href="https://www.upc.edu.pe" rel="noopener" data-i18n="foot.uni">Universidad Peruana de Ciencias Aplicadas</a>. <span data-i18n="foot.b">Curso 1ASI0784, NRC 15340, ciclo 202610.</span> <a href="FUENTES.txt" data-i18n="foot.credits">Créditos de recursos</a></p>
   </div>
 </footer>
+
+<script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+<script>
+  fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/c2d2f911-fcd0-4197-a76f-1354edcc74c4/config")
+    .then((res) => res.json())
+    .then(({ webchat }) =>
+      VdkEdgeWebchat.mount({
+        ...webchat,
+        mode: "bubble",
+        baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host",
+        botId: "c2d2f911-fcd0-4197-a76f-1354edcc74c4"
+      })
+    );
+</script>
 </body>
 </html>
