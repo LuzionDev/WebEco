@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title.as">Asistente inteligente | EcoRutina</title>
+<meta name="description" content="EcoRutina convierte tus hábitos de agua y luz en soles ahorrados, con un solo toque." data-i18n-attr="content:meta.desc">
+<script>
+// Aplica el tema guardado (o el del sistema) antes de pintar para evitar parpadeos.
+(function(){var t=null;try{t=localStorage.getItem('ecorutina-theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
+<link rel="icon" type="image/svg+xml" href="iconos/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+<script src="js/idioma.js" defer></script>
+<script src="js/tema.js" defer></script>
+<script src="js/menu.js" defer></script>
+<script src="js/tarifas.js" defer></script>
+<script src="js/asistente.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido" data-i18n="skip">Ir al contenido</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html#hero" aria-label="EcoRutina, inicio" data-i18n-attr="aria-label:brand.aria">
+      <img src="iconos/favicon.svg" alt="" width="28" height="28">
+      EcoRutina
+    </a>
+    <nav id="nav" aria-label="Principal" data-i18n-attr="aria-label:nav.aria">
+      <a href="index.html#problema" data-i18n="nav.problem">Problema</a>
+      <a href="index.html#funciones" data-i18n="nav.features">Funcionalidades</a>
+      <a href="index.html#segmentos" data-i18n="nav.segments">Segmentos</a>
+      <a href="index.html#simulador" data-i18n="nav.sim">Simulador</a>
+      <a href="asistente.html" aria-current="page" data-i18n="nav.assist">Asistente</a>
+      <a class="btn btn-sm" href="index.html#registro" data-i18n="nav.reg">Registro</a>
+    </nav>
+    <div class="tools">
+      <button class="tool" id="langBtn" type="button" data-i18n-attr="aria-label:tool.lang.aria" aria-label="Cambiar idioma a inglés"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span id="langTxt" aria-hidden="true">EN</span></button>
+      <button class="tool" id="themeBtn" type="button" aria-pressed="false" data-i18n-attr="aria-label:tool.theme.aria" aria-label="Modo oscuro"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" data-i18n="menu">Menú</button>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="hero sm">
+  <div class="wrap">
+    <h1 data-i18n="as.h1">Asistente inteligente</h1>
+    <p class="lead" data-i18n="as.lead">Prueba las funciones inteligentes de EcoRutina: lee tu recibo con una foto y recibe recomendaciones según tus preferencias.</p>
+    <p class="hero-cta"><a class="btn" href="#escaneo" data-i18n="sc.h2">Escanea tu recibo</a><a class="btn btn-out" href="#recomendaciones" data-i18n="rc.h2">Recomendaciones personalizadas</a></p>
+  </div>
+</section>
+
+<section class="sec" id="escaneo">
+  <div class="wrap">
+    <h2 data-i18n="sc.h2">Escanea tu recibo</h2>
+    <p data-i18n="sc.p">Sube o toma una foto de tu recibo de luz o agua y EcoRutina intenta leer el consumo y el monto. La imagen se procesa en tu dispositivo y no se envía a ningún servidor.</p>
+    <div class="sim">
+      <div class="card" aria-labelledby="scT">
+        <h2 id="scT" data-i18n="sc.card1">Foto del recibo</h2>
+        <div class="field">
+          <label for="scFile" data-i18n="sc.file">Elige una imagen</label>
+          <input id="scFile" type="file" accept="image/*" aria-describedby="scHint">
+          <p class="sub" id="scHint" data-i18n="sc.hint">JPG, PNG o WEBP. Una foto nítida y bien iluminada da mejores resultados.</p>
+        </div>
+        <img class="prev" id="scPrev" alt="Vista previa del recibo seleccionado" data-i18n-attr="alt:sc.prev" hidden>
+        <div class="btns"><button class="btn" id="scRead" type="button" disabled data-i18n="sc.btn">Leer recibo</button></div>
+        <div class="bar-bg" aria-hidden="true"><div class="bar-fg" id="scBar"></div></div>
+        <p class="status" id="scStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div class="card" aria-labelledby="sdT">
+        <h2 id="sdT" data-i18n="sc.card2">Datos del recibo</h2>
+        <p class="sub" data-i18n="sc.card2.sub">Se llenan solos al leer la foto; también puedes escribirlos tú. Revísalos: la lectura puede equivocarse.</p>
+        <div class="field"><label for="dKwh" data-i18n="sc.kwh">Consumo de luz (kWh)</label><input id="dKwh" type="number" inputmode="decimal" min="0" step="any"></div>
+        <div class="field"><label for="dM3" data-i18n="sc.m3">Consumo de agua (m³)</label><input id="dM3" type="number" inputmode="decimal" min="0" step="any"></div>
+        <div class="field"><label for="dAmt" data-i18n="sc.amount">Monto a pagar (S/)</label><input id="dAmt" type="number" inputmode="decimal" min="0" step="any"></div>
+        <button class="btn" id="scGo" type="button" data-i18n="sc.go">Ver mis recomendaciones</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="recomendaciones">
+  <div class="wrap">
+    <h2 data-i18n="rc.h2">Recomendaciones personalizadas</h2>
+    <p data-i18n="rc.p">Cuéntanos cómo vives y qué prefieres; te sugerimos las acciones que más ahorran.</p>
+    <div class="sim">
+      <form class="card" id="rcForm" aria-labelledby="rfT">
+        <h2 id="rfT" data-i18n="rc.card1">Tus preferencias</h2>
+        <label class="row" for="ppl"><span data-i18n="rc.ppl">Personas en el hogar</span> <output id="pplO">3</output></label>
+        <input type="range" id="ppl" min="1" max="8" value="3">
+        <label class="row" for="shw"><span data-i18n="rc.shower">Minutos de ducha por persona</span> <output id="shwO">8</output></label>
+        <input type="range" id="shw" min="3" max="20" value="8">
+        <fieldset>
+          <legend data-i18n="rc.prio">Qué quieres ahorrar</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="prio" value="agua"><span data-i18n="rc.prio.agua">Agua</span></label>
+            <label class="opt"><input type="radio" name="prio" value="luz"><span data-i18n="rc.prio.luz">Luz</span></label>
+            <label class="opt"><input type="radio" name="prio" value="ambos" checked><span data-i18n="rc.prio.ambos">Ambos</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="rc.effort">Esfuerzo que estás dispuesto a hacer</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="effort" value="easy"><span data-i18n="rc.effort.easy">Solo cambios fáciles</span></label>
+            <label class="opt"><input type="radio" name="effort" value="any" checked><span data-i18n="rc.effort.any">Cualquier cambio</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="rc.done">Lo que ya haces</legend>
+          <div class="opts col">
+            <label class="opt sq"><input type="checkbox" name="done" value="tap"><span data-i18n="rc.c.tap">Cierro el caño al cepillarme</span></label>
+            <label class="opt sq"><input type="checkbox" name="done" value="lights"><span data-i18n="rc.c.lights">Apago las luces al salir</span></label>
+            <label class="opt sq"><input type="checkbox" name="done" value="charger"><span data-i18n="rc.c.charger">Desenchufo los cargadores</span></label>
+            <label class="opt sq"><input type="checkbox" name="done" value="led"><span data-i18n="rc.c.led">Uso focos LED</span></label>
+            <label class="opt sq"><input type="checkbox" name="done" value="laundry"><span data-i18n="rc.c.laundry">Lavo con carga completa</span></label>
+            <label class="opt sq"><input type="checkbox" name="done" value="strip"><span data-i18n="rc.c.strip">Uso regletas con interruptor</span></label>
+          </div>
+        </fieldset>
+        <p class="btns"><button class="btn" type="submit" data-i18n="rc.btn">Obtener recomendaciones</button></p>
+      </form>
+      <div class="card" aria-labelledby="roT">
+        <h2 id="roT" data-i18n="rc.card2">Tus recomendaciones</h2>
+        <div id="rcOut" aria-live="polite"><p class="sub" data-i18n="rc.empty">Completa tus preferencias y presiona “Obtener recomendaciones”.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>EcoRutina</strong>. <span data-i18n="foot.tag">Pequeñas acciones, grandes cambios.</span></p>
+    <p><span data-i18n="foot.a">Proyecto académico de la</span> <a href="https://www.upc.edu.pe" rel="noopener" data-i18n="foot.uni">Universidad Peruana de Ciencias Aplicadas</a>. <span data-i18n="foot.b">Curso 1ASI0784, NRC 15340, ciclo 202610.</span> <a href="FUENTES.txt" data-i18n="foot.credits">Créditos de recursos</a></p>
+  </div>
+</footer>
+</body>
+</html>

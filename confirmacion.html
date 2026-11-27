@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title.conf">Solicitud recibida | EcoRutina</title>
+<meta name="description" content="EcoRutina convierte tus hábitos de agua y luz en soles ahorrados, con un solo toque." data-i18n-attr="content:meta.desc">
+<script>
+// Aplica el tema guardado (o el del sistema) antes de pintar para evitar parpadeos.
+(function(){var t=null;try{t=localStorage.getItem('ecorutina-theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
+<link rel="icon" type="image/svg+xml" href="iconos/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+<script src="js/idioma.js" defer></script>
+<script src="js/tema.js" defer></script>
+<script src="js/menu.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido" data-i18n="skip">Ir al contenido</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html#hero" aria-label="EcoRutina, inicio" data-i18n-attr="aria-label:brand.aria">
+      <img src="iconos/favicon.svg" alt="" width="28" height="28">
+      EcoRutina
+    </a>
+    <nav id="nav" aria-label="Principal" data-i18n-attr="aria-label:nav.aria">
+      <a href="index.html#problema" data-i18n="nav.problem">Problema</a>
+      <a href="index.html#funciones" data-i18n="nav.features">Funcionalidades</a>
+      <a href="index.html#segmentos" data-i18n="nav.segments">Segmentos</a>
+      <a href="index.html#simulador" data-i18n="nav.sim">Simulador</a>
+      <a href="asistente.html" data-i18n="nav.assist">Asistente</a>
+      <a class="btn btn-sm" href="index.html#registro" data-i18n="nav.reg">Registro</a>
+    </nav>
+    <div class="tools">
+      <button class="tool" id="langBtn" type="button" data-i18n-attr="aria-label:tool.lang.aria" aria-label="Cambiar idioma a inglés"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span id="langTxt" aria-hidden="true">EN</span></button>
+      <button class="tool" id="themeBtn" type="button" aria-pressed="false" data-i18n-attr="aria-label:tool.theme.aria" aria-label="Modo oscuro"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" data-i18n="menu">Menú</button>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="sec"><div class="wrap confirm">
+<h1 data-i18n="conf.h1">Solicitud recibida</h1>
+<p class="lead" data-i18n="conf.lead">Gracias por tu interés en EcoRutina. Este es un mensaje de demostración: no se guardó tu información ni se envió ningún correo.</p>
+<p data-i18n="conf.p">Mientras tanto, prueba el simulador para ver cuánto podrías ahorrar al mes.</p>
+<p><a class="btn" href="index.html#simulador" data-i18n="conf.go">Ir al simulador</a><a class="enlace" href="index.html#registro" data-i18n="conf.back">Volver al formulario</a></p>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>EcoRutina</strong>. <span data-i18n="foot.tag">Pequeñas acciones, grandes cambios.</span></p>
+    <p><span data-i18n="foot.a">Proyecto académico de la</span> <a href="https://www.upc.edu.pe" rel="noopener" data-i18n="foot.uni">Universidad Peruana de Ciencias Aplicadas</a>. <span data-i18n="foot.b">Curso 1ASI0784, NRC 15340, ciclo 202610.</span> <a href="FUENTES.txt" data-i18n="foot.credits">Créditos de recursos</a></p>
+  </div>
+</footer>
+</body>
+</html>

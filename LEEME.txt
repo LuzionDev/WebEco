@@ -1,0 +1,25 @@
+ECORUTINA - INICIO RÁPIDO
+1. Extrae toda la carpeta web_site y ábrela en Visual Studio Code.
+2. Abre index.html con Live Server (clic derecho > Open with Live Server) o directamente en el navegador.
+3. Mantén las carpetas css, js, imagenes e iconos junto a index.html; si no, la página se verá sin estilos.
+4. Prueba: hábitos de un toque (inicio), temporizador de ducha y simulador de ahorro (sección Simulador).
+5. Completa el formulario de Registro: si los datos son válidos abre confirmacion.html (mensaje de demostración).
+6. Reduce el ancho de la ventana (F12 > modo dispositivo) para ver tablet (menos de 1024 px) y móvil (menos de 768 px).
+ESTRUCTURA
+index.html            Landing page
+confirmacion.html     Cierre de demostración del formulario
+asistente.html        Funciones inteligentes: lectura de recibos por foto y recomendaciones personalizadas
+css/estilos.css       Estilos (paleta 60-30-10 y tipografía Inter de la guía de estilos)
+js/menu.js            Menú móvil
+js/interacciones.js   Hábitos, temporizador, simulador y validación del formulario
+js/idioma.js          Cambio de idioma ES/EN (diccionario de textos)
+js/tarifas.js         Tarifas referenciales compartidas (simulador y asistente)
+js/asistente.js       OCR de recibos, interpretación del texto y motor de recomendaciones
+js/tema.js            Modo oscuro / claro
+imagenes/             Ilustración de la landing
+iconos/               Logo y favicon
+NOTAS
+Asistente: la lectura de recibos usa Tesseract.js, que se descarga desde internet (jsDelivr) solo al pulsar "Leer recibo"; la imagen se procesa en el navegador y no se envía a ningún servidor. Sin conexión puedes escribir los datos a mano. Los valores de ahorro de las recomendaciones son referenciales (tabla TIPS en js/asistente.js).
+Idioma y modo oscuro: botones en el encabezado. La elección se recuerda en el navegador (localStorage). Para agregar un texto traducible usa data-i18n="clave" en el HTML y agrega la clave en ES y EN dentro de js/idioma.js.
+El modo oscuro usa variables CSS (:root[data-theme=dark] en css/estilos.css) y respeta la preferencia del sistema si no se ha elegido.
+No se guarda información. Las tarifas son referenciales y se editan en js/tarifas.js.

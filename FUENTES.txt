@@ -1,0 +1,6 @@
+ECORUTINA - Proyecto académico UPC, curso 1ASI0784, NRC 15340, ciclo 202610.
+Tipografía Inter: Google Fonts (SIL Open Font License). https://fonts.google.com/specimen/Inter
+Íconos de las secciones Funcionalidades y Segmentos: trazados de Lucide (licencia ISC). https://lucide.dev
+Ilustración imagenes/casa-ahorro.svg y logo iconos/favicon.svg: originales del proyecto, con la paleta de la guía de estilos.
+Tarifas del simulador (S/ 0.0055 por litro, S/ 0.70 por kWh, 9 L por minuto de ducha): valores referenciales; reemplazar por las tarifas oficiales de Sedapal y de la distribuidora eléctrica.
+Lectura de recibos (asistente.html): Tesseract.js v5.1.1 (licencia Apache 2.0). https://github.com/naptha/tesseract.js
